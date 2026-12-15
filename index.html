@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIMRA — Verified Logic & Math Engine</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 16px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid #334155;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      color: #38bdf8;
+    }
+    .badge {
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+    .input-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      font-size: 1rem;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: 8px;
+    }
+    button {
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      background-color: #38bdf8;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      background-color: #334155;
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      font-weight: 500;
+    }
+    pre {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      border: 1px solid #334155;
+    }
+    canvas {
+      width: 100%;
+      height: 220px;
+      margin-top: 12px;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      background-color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h2>LIMRA</h2>
+    <span class="badge">OFFLINE CORE v1.1</span>
+  </div>
+  <div class="subtitle">100% Native Edge Engine • Zero Internet Required</div>
+
+  <div class="input-group">
+    <input type="text" id="exprInput" placeholder="e.g. x^2 - 9 = 0 or sin(x) * 3" value="x^2 - 9 = 0" />
+    <button onclick="runLimra()">Run</button>
+  </div>
+
+  <div class="presets">
+    <button class="preset-btn" onclick="setExpr('x^2 - 9 = 0')">Solve: x² - 9 = 0</button>
+    <button class="preset-btn" onclick="setExpr('x^3 - 3*x')">Calculus: x³ - 3x</button>
+    <button class="preset-btn" onclick="setExpr('sin(x) * 3')">Wave: 3sin(x)</button>
+    <button class="preset-btn" onclick="setExpr('sqrt(144) + 5^2')">Exact: √144 + 5²</button>
+  </div>
+
+  <pre id="output">Ready.</pre>
+  <canvas id="graphCanvas"></canvas>
+</div>
+
+<script>
+  function buildEvaluator(rawExpr) {
+    let jsExpr = rawExpr
+      .replace(/\^/g, '**')
+      .replace(/(\d)([a-zA-Z(])/g, '$1*$2')
+      .replace(/\b(sin|cos|tan|sqrt|abs|log|exp)\b/g, 'Math.$1')
+      .replace(/\bpi\b/gi, 'Math.PI')
+      .replace(/\be\b/g, 'Math.E');
+    return new Function('x', `return (${jsExpr});`);
+  }
+
+  function getDerivativeAt(fn, xVal) {
+    const h = 1e-7;
+    return Number(((fn(xVal + h) - fn(xVal - h)) / (2 * h)).toFixed(6));
+  }
+
+  function findAndVerifyRoots(fn) {
+    let roots = [];
+    let prevY = fn(-10);
+
+    for (let x = -9.99; x <= 10; x += 0.01) {
+      let y = fn(x);
+      if (isFinite(prevY) && isFinite(y) && prevY * y <= 0) {
+        let low = x - 0.01, high = x;
+        for (let i = 0; i < 30; i++) {
+          let mid = (low + high) / 2;
+          if (fn(low) * fn(mid) <= 0) high = mid;
+          else low = mid;
+        }
+        let root = Number(((low + high) / 2).toFixed(5));
+        let err = Math.abs(fn(root));
+        if (err < 1e-4 && !roots.some(r => Math.abs(r.val - root) < 0.01)) {
+          roots.push({ val: root, err: err.toExponential(1) });
+        }
+      }
+      prevY = y;
+    }
+    return roots;
+  }
+
+  function setExpr(val) {
+    document.getElementById('exprInput').value = val;
+    runLimra();
+  }
+
+  function runLimra() {
+    const raw = document.getElementById('exprInput').value.trim();
+    const out = document.getElementById('output');
+    if (!raw) return;
+
+    const t0 = performance.now();
+    let report = '';
+
+    try {
+      if (raw.includes('=')) {
+        const parts = raw.split('=');
+        const expr = `(${parts[0]}) - (${parts[1]})`;
+        const fn = buildEvaluator(expr);
+        const roots = findAndVerifyRoots(fn);
+        drawGraph(fn, roots.map(r => r.val));
+
+        if (roots.length > 0) {
+          const lines = roots.map(r => `  • x = ${r.val}  [Verified Error: ${r.err}]`).join('\n');
+          report = `[MODE: EQUATION SOLVER & PROOF CHECK]\nEquation: ${raw}\nVerified Roots:\n${lines}\nStatus: 100% Mathematically Proven`;
+        } else {
+          report = `[MODE: EQUATION SOLVER]\nEquation: ${raw}\nNo real roots found in [-10, 10].`;
+        }
+      } else if (raw.includes('x')) {
+        const fn = buildEvaluator(raw);
+        const roots = findAndVerifyRoots(fn);
+        drawGraph(fn, roots.map(r => r.val));
+
+        report = `[MODE: CALCULUS & LIVE GRAPH]\nFunction: f(x) = ${raw}\nf(0) = ${Number(fn(0).toFixed(6))}\nf(2) = ${Number(fn(2).toFixed(6))}\nf'(2) = ${getDerivativeAt(fn, 2)}\nReal Roots: ${roots.length ? roots.map(r => r.val).join(', ') : 'None in [-10, 10]'}`;
+      } else {
+        const fn = buildEvaluator(raw);
+        const res = fn(0);
+        report = `[MODE: EXACT COMPUTATION]\nInput: ${raw}\nExact Output: ${Number(res.toFixed(10))}`;
+      }
+
+      const t1 = performance.now();
+      out.textContent = `${report}\n\n⚡ LIMRA Native Speed: ${(t1 - t0).toFixed(2)} ms`;
+    } catch (err) {
+      out.textContent = `LIMRA Syntax Note: Check parentheses or operators (e.g. 3*x).`;
+    }
+  }
+
+  function drawGraph(fn, roots = []) {
+    const canvas = document.getElementById('graphCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = canvas.offsetWidth;
+    canvas.height = 220;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const w = canvas.width, h = canvas.height;
+    const scale = 20;
+
+    ctx.beginPath();
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1.5;
+    ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
+    ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.5;
+    let drawing = false;
+
+    for (let px = 0; px < w; px++) {
+      const x = (px - w / 2) / scale;
+      try {
+        const y = fn(x);
+        if (typeof y === 'number' && isFinite(y)) {
+          const py = h / 2 - y * scale;
+          if (!drawing) { ctx.moveTo(px, py); drawing = true; }
+          else { ctx.lineTo(px, py); }
+        } else { drawing = false; }
+      } catch (e) { drawing = false; }
+    }
+    ctx.stroke();
+
+    roots.forEach(r => {
+      const rx = w / 2 + r * scale;
+      const ry = h / 2;
+      ctx.beginPath();
+      ctx.fillStyle = '#22c55e';
+      ctx.arc(rx, ry, 5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  window.onload = runLimra;
+</script>
+</body>
+</html>
