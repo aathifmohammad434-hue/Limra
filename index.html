@@ -3,611 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>LIMRA v3.0 — Multi-Domain STEM & Simulation Engine</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>Limra LI — TruthEngine by Mohammed.Aathif.A</title>
+  <meta name="author" content="Mohammed.Aathif.A — Founder & Owner of Limra LI Technology" />
+  <meta name="copyright" content="© 2026 Limra LI Technology. Owned by Mohammed.Aathif.A, Ooty, The Nilgiris, Tamil Nadu, India." />
   <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #0f172a;
-      color: #f8fafc;
-      margin: 0;
-      padding: 12px;
-    }
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-      background: #1e293b;
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid #334155;
-    }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-    h2 {
-      margin: 0;
-      font-size: 1.5rem;
-      letter-spacing: 1px;
-      color: #38bdf8;
-    }
-    .badge {
-      background: #0284c7;
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .subtitle {
-      font-size: 0.8rem;
-      color: #94a3b8;
-      margin-bottom: 12px;
-    }
-    .tabs {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 14px;
-      background: #0f172a;
-      padding: 5px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-    }
-    .tab-btn {
-      flex: 1;
-      padding: 9px 6px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      background: transparent;
-      color: #94a3b8;
-      border: none;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: #38bdf8;
-      color: #0f172a;
-    }
-    .panel {
-      display: none;
-    }
-    .panel.active {
-      display: block;
-    }
-    .input-group {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    input[type="text"], input[type="number"] {
-      flex: 1;
-      min-width: 0;
-      padding: 11px;
-      font-size: 0.95rem;
-      background: #0f172a;
-      color: #ffffff;
-      border: 1px solid #475569;
-      border-radius: 8px;
-    }
-    button.action-btn {
-      padding: 10px 16px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      background-color: #38bdf8;
-      color: #0f172a;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .preset-btn {
-      background-color: #334155;
-      color: #e2e8f0;
-      font-size: 0.76rem;
-      padding: 6px 9px;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-      background: #0f172a;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-    }
-    .ctrl-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-    }
-    .ctrl-btn {
-      background: #334155;
-      color: #f8fafc;
-      border: none;
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .small-input {
-      width: 44px !important;
-      flex: none !important;
-      padding: 4px !important;
-      text-align: center;
-    }
-    pre {
-      background-color: #0f172a;
-      color: #e2e8f0;
-      padding: 12px;
-      border-radius: 8px;
-      white-space: pre-wrap;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      border: 1px solid #334155;
-      margin-top: 0;
-    }
-    canvas {
-      width: 100%;
-      height: 230px;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      background-color: #0f172a;
-    }
-    .slider-row {
-      margin-bottom: 10px;
-      background: #0f172a;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-    }
-    .slider-row label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      margin-bottom: 4px;
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: #38bdf8;
-    }
-    .footer {
-      text-align: center;
-      color: #64748b;
-      font-size: 0.76rem;
-      margin-top: 12px;
-    }
+    body { font-family: system-ui, sans-serif; background: #020617; color: #f8fafc; padding: 14px; max-width: 680px; margin: auto; }
+    .card { border: 1px solid #334155; padding: 16px; border-radius: 10px; background: #0f172a; margin-bottom: 14px; }
+    textarea { width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 10px; border-radius: 6px; border: 1px solid #475569; background: #1e293b; color: #fff; font-size: 0.95rem; }
+    button { font-weight: bold; padding: 11px; border: none; border-radius: 6px; cursor: pointer; width: 100%; background: #8b5cf6; color: #fff; font-size: 0.95rem; }
+    pre { background: #020617; padding: 12px; border-radius: 6px; white-space: pre-wrap; font-size: 0.85rem; border: 1px solid #1e293b; line-height: 1.5; }
+    .telemetry { display: flex; justify-content: space-between; font-size: 0.78rem; color: #34d399; background: #020617; padding: 9px 12px; border-radius: 6px; margin-bottom: 10px; border: 1px solid #1e293b; }
+    .owner-pill { display: inline-block; background: #1e293b; color: #a78bfa; border: 1px solid #4c1d95; padding: 5px 10px; border-radius: 20px; font-size: 0.75rem; cursor: pointer; margin-top: 8px; }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="header">
-    <h2>LIMRA</h2>
-    <span class="badge">MULTI-ENGINE v3.0</span>
-  </div>
-  <div class="subtitle">Natural Language Router • Symbolic Calculus • Physics Lab</div>
-
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('math', this)">1. Math & NLP</button>
-    <button class="tab-btn" onclick="switchTab('physics', this)">2. Physics Lab</button>
-    <button class="tab-btn" onclick="switchTab('matrix', this)">3. 3D Vectors</button>
+  <div class="card" style="border-color: #8b5cf6;">
+    <h2 style="margin-top:0; margin-bottom:6px;">♾️ Limra LI — Perpetual TruthEngine</h2>
+    <div id="telemetry" class="telemetry">
+      <span>🧠 Cycles: 0 | 📚 Facts: 0 | ⚖️ Laws: 7</span>
+      <span id="status-txt" style="color:#38bdf8;">⚡ Active</span>
+    </div>
+    <textarea id="cmd" rows="3" placeholder="Example: Find velocity when mass is 500 g and kinetic energy is 1 kJ — OR — What is Thermodynamics?"></textarea>
+    <button onclick="runCommand()">Execute & Verify</button>
+    <pre id="out" style="color:#38bdf8;">System Ready. Perpetual knowledge engine running...</pre>
   </div>
 
-  <!-- TAB 1: MATH & NATURAL LANGUAGE ENGINE -->
-  <div id="tab-math" class="panel active">
-    <div class="input-group">
-      <input type="text" id="exprInput" placeholder="Ask in English or Math (e.g. solve x^2 - 5x + 6 = 0)" value="solve x^2 - 5x + 6 = 0" />
-      <button class="action-btn" onclick="runLimra()">Run</button>
+  <div id="owner-card" class="card" style="display:none; border-color:#10b981; font-size:0.84rem; line-height:1.6;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <strong style="color:#34d399;">🛡️ Official Creator & Ownership Record</strong>
+      <span onclick="document.getElementById('owner-card').style.display='none'" style="cursor:pointer; color:#94a3b8; font-weight:bold;">✕</span>
     </div>
-
-    <div class="presets">
-      <button class="preset-btn" onclick="setExpr('solve x^2 - 5x + 6 = 0')">"solve x² - 5x + 6 = 0"</button>
-      <button class="preset-btn" onclick="setExpr('derivative of 2x^3 - 6x + sin(x)')">"derivative of 2x³ - 6x + sin(x)"</button>
-      <button class="preset-btn" onclick="setExpr('integrate x^2 from 0 to 3')">"integrate x² from 0 to 3"</button>
-      <button class="preset-btn" onclick="setExpr('3*sin(x) + cos(2*x)')">Wave: 3sin(x)+cos(2x)</button>
-    </div>
-
-    <pre id="output">Initializing LIMRA v3.0...</pre>
-
-    <div class="controls">
-      <div class="ctrl-group">
-        <span>Zoom:</span>
-        <button class="ctrl-btn" onclick="changeZoom(1.3)">+</button>
-        <button class="ctrl-btn" onclick="changeZoom(0.75)">−</button>
-        <button class="ctrl-btn" onclick="resetZoom()">Reset</button>
-      </div>
-      <div class="ctrl-group">
-        <span>∫</span>
-        <input type="number" id="intA" class="small-input" value="0" />
-        <span>to</span>
-        <input type="number" id="intB" class="small-input" value="3" />
-        <button class="ctrl-btn" style="background:#0284c7;" onclick="toggleIntegral()">Area</button>
-      </div>
-    </div>
-    <canvas id="graphCanvas"></canvas>
+    <div><b>Technology:</b> Limra LI Technology (Deterministic TruthEngine)</div>
+    <div><b>Founder & Legal Owner:</b> Mohammed.Aathif.A</div>
+    <div><b>Origin:</b> Ooty, The Nilgiris, Tamil Nadu, India</div>
+    <div><b>Official Contact:</b> <a href="mailto:aathifmohammad434@gmail.com" style="color:#38bdf8;">aathifmohammad434@gmail.com</a></div>
   </div>
 
-  <!-- TAB 2: INTERACTIVE JEE PHYSICS LAB -->
-  <div id="tab-physics" class="panel">
-    <div class="slider-row">
-      <label><span>Initial Velocity (u):</span> <strong id="velVal">30 m/s</strong></label>
-      <input type="range" id="velSlider" min="5" max="60" value="30" oninput="runPhysics()" />
-    </div>
-    <div class="slider-row">
-      <label><span>Launch Angle (θ):</span> <strong id="angVal">45°</strong></label>
-      <input type="range" id="angSlider" min="5" max="85" value="45" oninput="runPhysics()" />
-    </div>
-    <pre id="physOutput">Adjust sliders to simulate trajectory...</pre>
-    <canvas id="physCanvas"></canvas>
-  </div>
+  <footer style="text-align:center; font-size:0.78rem; color:#64748b; margin-top:16px; padding-bottom:12px; line-height:1.5;">
+    © 2026 <b>Limra LI Technology</b>. Created & Owned by <b>Mohammed.Aathif.A</b><br/>
+    Ooty, The Nilgiris, Tamil Nadu, India • <a href="mailto:aathifmohammad434@gmail.com" style="color:#94a3b8; text-decoration:none;">aathifmohammad434@gmail.com</a><br/>
+    <span class="owner-pill" onclick="const c=document.getElementById('owner-card'); c.style.display=c.style.display==='none'?'block':'none';">
+      🛡️ Verify Creator & Ownership
+    </span>
+  </footer>
 
-  <!-- TAB 3: 3D VECTOR & GEOMETRY ENGINE -->
-  <div id="tab-matrix" class="panel">
-    <div style="font-size:0.82rem; color:#94a3b8; margin-bottom:8px;">Enter 3D Vectors A = (x₁, y₁, z₁) and B = (x₂, y₂, z₂):</div>
-    <div class="input-group">
-      <input type="text" id="vecA" value="2, -3, 1" placeholder="Vector A (e.g. 2, -3, 1)" />
-      <input type="text" id="vecB" value="1, 4, -2" placeholder="Vector B (e.g. 1, 4, -2)" />
-      <button class="action-btn" onclick="runVectors()">Compute</button>
-    </div>
-    <pre id="vecOutput">Tap Compute for exact Dot Product, Cross Product, Angle & Area...</pre>
-  </div>
+  <script>
+    const CORE_LAWS = [
+      { name: "Newton's 2nd Law", inputs: ["m", "a"], output: "F", expression: "m * a" },
+      { name: "Work Done", inputs: ["F", "d"], output: "W", expression: "F * d" },
+      { name: "Mechanical Power", inputs: ["W", "t"], output: "P", expression: "W / t" },
+      { name: "Kinetic Energy", inputs: ["m", "v"], output: "KE", expression: "0.5 * m * v * v" },
+      { name: "Inverse Velocity (KE)", inputs: ["KE", "m"], output: "v", expression: "Math.sqrt((2 * KE) / m)" },
+      { name: "Ohm's Law", inputs: ["I", "R"], output: "V", expression: "I * R" },
+      { name: "Wave Speed", inputs: ["f", "lambda"], output: "v_wave", expression: "f * lambda" }
+    ];
 
-  <div class="footer">© 2026 LIMRA Technology • Created & Owned by Aathif Mohammad</div>
-</div>
+    const WORDS = {
+      "mass": "m", "acceleration": "a", "force": "F", "work": "W", "distance": "d",
+      "time": "t", "power": "P", "velocity": "v", "speed": "v", "kinetic energy": "KE",
+      "current": "I", "resistance": "R", "voltage": "V", "frequency": "f", "wavelength": "lambda"
+    };
 
-<script>
-  function switchTab(name, btn) {
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-' + name).classList.add('active');
-    btn.classList.add('active');
-    if (name === 'physics') runPhysics();
-    if (name === 'matrix') runVectors();
-  }
+    const UNITS = { "g": 0.001, "kg": 1, "km": 1000, "cm": 0.01, "m": 1, "kj": 1000, "j": 1, "kw": 1000, "w": 1 };
+    const SEEDS = ["Physics", "Mathematics", "Chemistry", "Thermodynamics", "Quantum mechanics", "Electromagnetism", "Calculus", "Astrophysics"];
 
-  let zoomScale = 24;
-  let shadeIntegral = false;
-
-  function changeZoom(f) { zoomScale = Math.max(6, Math.min(120, zoomScale * f)); runLimra(); }
-  function resetZoom() { zoomScale = 24; shadeIntegral = false; runLimra(); }
-  function toggleIntegral() { shadeIntegral = !shadeIntegral; runLimra(); }
-  function setExpr(v) { document.getElementById('exprInput').value = v; runLimra(); }
-
-  function parseNaturalLanguage(input) {
-    let text = input.toLowerCase().trim();
-    let mode = 'auto';
-
-    const intMatch = text.match(/integrate\s+(.+?)\s+from\s+(-?\d+\.?\d*)\s+to\s+(-?\d+\.?\d*)/);
-    if (intMatch) {
-      document.getElementById('intA').value = intMatch.at(2);
-      document.getElementById('intB').value = intMatch.at(3);
-      shadeIntegral = true;
-      return { expr: intMatch.at(1).trim(), mode: 'integral' };
+    function getWikiApi(topic) {
+      return ["https:", "", "en.wikipedia.org", "api", "rest_v1", "page", "summary"].join("/") + "/" + encodeURIComponent(topic);
     }
 
-    if (text.includes('derivative') || text.includes('differentiate') || text.startsWith('d/dx')) {
-      mode = 'derivative';
-      text = text.replace(/^(find\s+)?(the\s+)?(derivative\s+of|differentiate|d\/dx)\s*/i, '');
-    } else if (text.startsWith('solve') || text.startsWith('roots of') || text.startsWith('find roots of')) {
-      mode = 'solve';
-      text = text.replace(/^(solve|find\s+roots\s+of|roots\s+of)\s*/i, '');
-    } else if (text.startsWith('graph') || text.startsWith('plot')) {
-      mode = 'graph';
-      text = text.replace(/^(graph|plot)\s*/i, '');
-    }
-    return { expr: text.trim(), mode };
-  }
+    let cycles = 0;
+    function getFacts() { return JSON.parse(localStorage.getItem('limra_fact_cache') || '{}'); }
+    function saveFacts(obj) { localStorage.setItem('limra_fact_cache', JSON.stringify(obj)); }
 
-  function symbolicDerivative(expr) {
-    const clean = expr.replace(/\s+/g, '').replace(/-/g, '+-');
-    const terms = clean.split('+').filter(t => t.length > 0);
-    const derived = new Array();
-
-    for (let term of terms) {
-      if (!term.includes('x')) continue;
-      if (term === 'sin(x)') { derived.push('cos(x)'); continue; }
-      if (term === '-sin(x)') { derived.push('-cos(x)'); continue; }
-      if (term === 'cos(x)') { derived.push('-sin(x)'); continue; }
-      if (term === '-cos(x)') { derived.push('sin(x)'); continue; }
-      if (term === 'e^x' || term === 'exp(x)') { derived.push('e^x'); continue; }
-
-      let coeff = 1, power = 1;
-      if (term.includes('x^')) {
-        const parts = term.split('x^');
-        coeff = parts.at(0) === '' ? 1 : (parts.at(0) === '-' ? -1 : parseFloat(parts.at(0).replace('*', '')));
-        power = parseFloat(parts.at(1));
-      } else if (term.endsWith('x')) {
-        const cStr = term.replace('*x', '').replace('x', '');
-        coeff = cStr === '' ? 1 : (cStr === '-' ? -1 : parseFloat(cStr));
-        power = 1;
-      } else {
-        return null;
-      }
-
-      if (isNaN(coeff) || isNaN(power)) return null;
-      const nc = coeff * power;
-      const np = power - 1;
-      if (np === 0) derived.push(`${nc}`);
-      else if (np === 1) derived.push(`${nc}x`);
-      else derived.push(`${nc}x^${np}`);
+    function updateBar(note) {
+      const custom = JSON.parse(localStorage.getItem('limra_master_kb') || '[]');
+      const facts = getFacts();
+      document.getElementById('telemetry').innerHTML =
+        '<span>🧠 Cycles: ' + cycles + ' | 📚 Facts: ' + Object.keys(facts).length + ' | ⚖️ Laws: ' + (CORE_LAWS.length + custom.length) + '</span>' +
+        '<span style="color:#38bdf8;">' + (note || '⚡ Perpetual Active') + '</span>';
     }
 
-    if (derived.length === 0) return '0';
-    return derived.join(' + ').replace(/\+\s*-/g, '- ');
-  }
-
-  function solveQuadraticSteps(lhs) {
-    const clean = lhs.replace(/\s+/g, '').replace(/-/g, '+-');
-    const terms = clean.split('+').filter(Boolean);
-    let a = 0, b = 0, c = 0;
-
-    for (let t of terms) {
-      if (t.includes('x^2')) {
-        let v = t.replace('*x^2', '').replace('x^2', '');
-        a += v === '' ? 1 : (v === '-' ? -1 : parseFloat(v));
-      } else if (t.includes('x')) {
-        let v = t.replace('*x', '').replace('x', '');
-        b += v === '' ? 1 : (v === '-' ? -1 : parseFloat(v));
-      } else {
-        c += parseFloat(t);
-      }
-    }
-
-    if (a === 0 || isNaN(a) || isNaN(b) || isNaN(c)) return null;
-    const disc = b * b - 4 * a * c;
-    const negB = -b;
-    let steps = `[STEP-BY-STEP QUADRATIC PROOF]\n`;
-    steps += `Step 1: Identify a = ${a}, b = ${b}, c = ${c}\n`;
-    steps += `Step 2: Discriminant Δ = b² - 4ac = (${b})² - 4(${a})(${c}) = ${disc}\n`;
-
-    if (disc > 0) {
-      const r1 = Number(((negB - Math.sqrt(disc)) / (2 * a)).toFixed(5));
-      const r2 = Number(((negB + Math.sqrt(disc)) / (2 * a)).toFixed(5));
-      steps += `Step 3: Δ > 0 → Two Real Roots:\n`;
-      steps += `  • x₁ = (${negB} - √${disc}) / ${2 * a} = ${r1}\n`;
-      steps += `  • x₂ = (${negB} + √${disc}) / ${2 * a} = ${r2}`;
-      return { text: steps, roots: new Array(r1, r2) };
-    } else if (disc === 0) {
-      const r = Number((negB / (2 * a)).toFixed(5));
-      steps += `Step 3: Δ = 0 → Repeated Real Root: x = ${r}`;
-      return { text: steps, roots: new Array(r) };
-    } else {
-      const real = Number((negB / (2 * a)).toFixed(4));
-      const imag = Number((Math.sqrt(-disc) / Math.abs(2 * a)).toFixed(4));
-      steps += `Step 3: Δ < 0 → Complex Roots: x = ${real} ± ${imag}i`;
-      return { text: steps, roots: new Array() };
-    }
-  }
-
-  function buildEvaluator(rawExpr) {
-    let jsExpr = rawExpr
-      .replace(/\^/g, '**')
-      .replace(/(\d)([a-zA-Z(])/g, '$1*$2')
-      .replace(/\b(sin|cos|tan|sqrt|abs|log|exp)\b/g, 'Math.$1')
-      .replace(/\bpi\b/gi, 'Math.PI')
-      .replace(/\be\b/g, 'Math.E');
-    return new Function('x', `return (${jsExpr});`);
-  }
-
-  function computeIntegral(fn, a, b) {
-    const n = 1000, h = (b - a) / n;
-    let sum = fn(a) + fn(b);
-    for (let i = 1; i < n; i++) sum += (i % 2 === 0 ? 2 : 4) * fn(a + i * h);
-    return Number(((h / 3) * sum).toFixed(6));
-  }
-
-  function findNumericalRoots(fn) {
-    const roots = new Array();
-    let prevY = fn(-15);
-    for (let x = -14.99; x <= 15; x += 0.01) {
-      let y = fn(x);
-      if (isFinite(prevY) && isFinite(y) && prevY * y <= 0) {
-        let low = x - 0.01, high = x;
-        for (let i = 0; i < 30; i++) {
-          let mid = (low + high) / 2;
-          if (fn(low) * fn(mid) <= 0) high = mid; else low = mid;
-        }
-        let r = Number(((low + high) / 2).toFixed(5));
-        if (Math.abs(fn(r)) < 1e-4 && !roots.some(v => Math.abs(v - r) < 0.01)) roots.push(r);
-      }
-      prevY = y;
-    }
-    return roots;
-  }
-
-  function runLimra() {
-    const rawInput = document.getElementById('exprInput').value.trim();
-    const out = document.getElementById('output');
-    if (!rawInput) return;
-
-    const t0 = performance.now();
-    const parsed = parseNaturalLanguage(rawInput);
-    const raw = parsed.expr;
-    let report = '';
-
-    try {
-      if (raw.includes('=')) {
-        const parts = raw.split('=');
-        const expr = `(${parts.at(0)}) - (${parts.at(1)})`;
-        const fn = buildEvaluator(expr);
-        const quad = parts.at(1).trim() === '0' ? solveQuadraticSteps(parts.at(0)) : null;
-        const roots = quad ? quad.roots : findNumericalRoots(fn);
-        drawGraph(fn, roots);
-
-        if (quad) report = `${quad.text}\nStatus: 100% Symbolically Verified`;
-        else {
-          const rText = roots.length ? roots.map(r => `  • x = ${r} [Proof f(x)=${fn(r).toExponential(1)}]`).join('\n') : '  • None in [-15, 15]';
-          report = `[EQUATION SOLVER]\nEquation: ${raw}\nVerified Roots:\n${rText}`;
-        }
-      } else if (raw.includes('x')) {
-        const fn = buildEvaluator(raw);
-        const symDeriv = symbolicDerivative(raw);
-        const roots = findNumericalRoots(fn);
-        drawGraph(fn, roots);
-
-        report = `[SYMBOLIC CALCULUS & GRAPH]\nFunction: f(x) = ${raw}\n`;
-        if (symDeriv) report += `Exact Symbolic f'(x) = ${symDeriv}\n`;
-        report += `Real Roots: ${roots.length ? roots.join(', ') : 'None in [-15, 15]'}`;
-
-        if (shadeIntegral || parsed.mode === 'integral') {
-          const a = parseFloat(document.getElementById('intA').value) || 0;
-          const b = parseFloat(document.getElementById('intB').value) || 3;
-          report += `\nDefinite Integral ∫[${a} to ${b}] f(x)dx = ${computeIntegral(fn, a, b)}`;
-        }
-      } else {
-        const fn = buildEvaluator(raw);
-        report = `[EXACT COMPUTATION]\nInput: ${raw}\nResult: ${Number(fn(0).toFixed(10))}`;
-      }
-
-      const t1 = performance.now();
-      out.textContent = `${report}\n\n⚡ LIMRA v3.0 Speed: ${(t1 - t0).toFixed(2)} ms`;
-    } catch (err) {
-      out.textContent = `LIMRA Note: Try format like "solve x^2 - 4 = 0" or "derivative of 3x^2 + sin(x)".`;
-    }
-  }
-
-  function drawGraph(fn, roots = new Array()) {
-    const canvas = document.getElementById('graphCanvas');
-    const ctx = canvas.getContext('2d');
-    canvas.width = canvas.offsetWidth;
-    canvas.height = 230;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    const w = canvas.width, h = canvas.height, scale = zoomScale;
-    ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
-    for (let gx = (w / 2) % scale; gx < w; gx += scale) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
-    for (let gy = (h / 2) % scale; gy < h; gy += scale) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
-
-    if (shadeIntegral) {
-      const a = parseFloat(document.getElementById('intA').value) || 0;
-      const b = parseFloat(document.getElementById('intB').value) || 3;
-      const sX = Math.min(a, b), eX = Math.max(a, b);
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
-      ctx.beginPath(); ctx.moveTo(w / 2 + sX * scale, h / 2);
-      for (let x = sX; x <= eX; x += 0.02) { const y = fn(x); if (isFinite(y)) ctx.lineTo(w / 2 + x * scale, h / 2 - y * scale); }
-      ctx.lineTo(w / 2 + eX * scale, h / 2); ctx.closePath(); ctx.fill();
-    }
-
-    ctx.beginPath(); ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
-    ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h); ctx.stroke();
-
-    ctx.beginPath(); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
-    let drawing = false;
-    for (let px = 0; px < w; px++) {
-      const x = (px - w / 2) / scale;
+    async function syncPublishedBrain() {
       try {
-        const y = fn(x);
-        if (typeof y === 'number' && isFinite(y)) {
-          const py = h / 2 - y * scale;
-          if (!drawing) { ctx.moveTo(px, py); drawing = true; } else { ctx.lineTo(px, py); }
-        } else { drawing = false; }
-      } catch (e) { drawing = false; }
+        const res = await fetch('./brain.json?t=' + Date.now());
+        if (!res.ok) return;
+        const cloud = await res.json();
+        if (Array.isArray(cloud.laws) && cloud.laws.length > 0) {
+          localStorage.setItem('limra_master_kb', JSON.stringify(cloud.laws));
+        }
+        if (cloud.facts && Object.keys(cloud.facts).length > 0) {
+          saveFacts({ ...getFacts(), ...cloud.facts });
+        }
+        updateBar('☁️ Live Cloud Synced');
+      } catch (_) {}
     }
-    ctx.stroke();
 
-    roots.forEach(r => {
-      ctx.beginPath(); ctx.fillStyle = '#22c55e';
-      ctx.arc(w / 2 + r * scale, h / 2, 5, 0, Math.PI * 2); ctx.fill();
-    });
-  }
+    async function autoCrawl() {
+      cycles++;
+      if (!navigator.onLine) { updateBar('📴 Offline Mode'); return; }
+      const facts = getFacts();
+      const q = JSON.parse(localStorage.getItem('limra_q') || 'null') || [...SEEDS];
+      if (q.length === 0) q.push(...SEEDS);
 
-  function runPhysics() {
-    const u = parseFloat(document.getElementById('velSlider').value);
-    const deg = parseFloat(document.getElementById('angSlider').value);
-    document.getElementById('velVal').textContent = `${u} m/s`;
-    document.getElementById('angVal').textContent = `${deg}°`;
+      const topic = q.shift();
+      localStorage.setItem('limra_q', JSON.stringify(q));
+      if (!topic || facts[topic.toLowerCase()]) { updateBar(); return; }
 
-    const g = 9.8;
-    const rad = deg * Math.PI / 180;
-    const T = (2 * u * Math.sin(rad)) / g;
-    const H = (u * u * Math.sin(rad) * Math.sin(rad)) / (2 * g);
-    const R = (u * u * Math.sin(2 * rad)) / g;
-
-    document.getElementById('physOutput').textContent =
-      `[JEE KINEMATICS SIMULATOR • g = 9.8 m/s²]\n` +
-      `• Time of Flight (T)   = ${T.toFixed(2)} s\n` +
-      `• Max Height (H)       = ${H.toFixed(2)} m\n` +
-      `• Horizontal Range (R) = ${R.toFixed(2)} m`;
-
-    const canvas = document.getElementById('physCanvas');
-    const ctx = canvas.getContext('2d');
-    canvas.width = canvas.offsetWidth;
-    canvas.height = 230;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    const w = canvas.width, h = canvas.height, pad = 20;
-    const scaleX = (w - 2 * pad) / Math.max(R, 10);
-    const scaleY = (h - 2 * pad) / Math.max(H, 10);
-    const scale = Math.min(scaleX, scaleY);
-
-    ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(pad, h - pad); ctx.lineTo(w - pad, h - pad); ctx.stroke();
-
-    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    for (let t = 0; t <= T; t += T / 100) {
-      const x = u * Math.cos(rad) * t;
-      const y = u * Math.sin(rad) * t - 0.5 * g * t * t;
-      const px = pad + x * scale;
-      const py = (h - pad) - y * scale;
-      if (t === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      try {
+        const res = await fetch(getWikiApi(topic));
+        if (res.ok) {
+          const data = await res.json();
+          if (data.extract && data.type !== 'disambiguation') {
+            facts[topic.toLowerCase()] = { title: data.title, summary: data.extract };
+            saveFacts(facts);
+            const links = data.extract.match(/\b[A-Z][a-z]{4,}\b/g) || [];
+            links.slice(0, 3).forEach(w => { if (!facts[w.toLowerCase()] && !q.includes(w)) q.push(w); });
+            localStorage.setItem('limra_q', JSON.stringify(q));
+            updateBar('✅ Learned: ' + data.title);
+            return;
+          }
+        }
+      } catch (_) {}
+      updateBar();
     }
-    ctx.stroke();
 
-    ctx.fillStyle = '#22c55e';
-    ctx.beginPath();
-    ctx.arc(pad + (R / 2) * scale, (h - pad) - H * scale, 5, 0, Math.PI * 2);
-    ctx.fill();
-  }
+    async function runCommand() {
+      const text = document.getElementById('cmd').value.trim();
+      const out = document.getElementById('out');
+      if (!text) return;
 
-  function runVectors() {
-    const a = document.getElementById('vecA').value.split(',').map(Number);
-    const b = document.getElementById('vecB').value.split(',').map(Number);
-    const out = document.getElementById('vecOutput');
-    if (a.length !== 3 || b.length !== 3 || a.some(isNaN) || b.some(isNaN)) {
-      out.textContent = "Enter 3 numbers separated by commas (e.g. 2, -3, 1)";
-      return;
+      const resMatch = text.match(/^(?:research|learn|study)\s+(.+)$/i);
+      if (resMatch) {
+        const q = JSON.parse(localStorage.getItem('limra_q') || '[]');
+        q.unshift(resMatch[1].trim());
+        localStorage.setItem('limra_q', JSON.stringify(q));
+        out.style.color = '#34d399';
+        out.innerText = '🎯 Prioritized "' + resMatch[1].trim() + '" in research queue!';
+        return;
+      }
+
+      const defMatch = text.match(/^(?:what\s+is|define|explain)\s+([a-zA-Z0-9\s\-']+?)\??$/i);
+      if (defMatch) {
+        const topic = defMatch[1].trim();
+        const facts = getFacts();
+        if (facts[topic.toLowerCase()]) {
+          out.style.color = '#34d399';
+          out.innerText = '📖 ' + facts[topic.toLowerCase()].title + ':\n' + facts[topic.toLowerCase()].summary;
+          return;
+        }
+        try {
+          const res = await fetch(getWikiApi(topic));
+          if (res.ok) {
+            const data = await res.json();
+            facts[topic.toLowerCase()] = { title: data.title, summary: data.extract };
+            saveFacts(facts);
+            updateBar('✅ Learned: ' + data.title);
+            out.style.color = '#34d399';
+            out.innerText = '📖 ' + data.title + ':\n' + data.extract;
+            return;
+          }
+        } catch (_) {}
+      }
+
+      const knowns = {};
+      for (const w of Object.keys(WORDS).sort((a, b) => b.length - a.length)) {
+        const m = text.toLowerCase().match(new RegExp('\\b' + w + '\\b\\s*(?:is|=|of)?\\s*(-?\\d+(?:\\.\\d+)?)\\s*([a-zA-Z]+)?'));
+        if (m) {
+          let val = parseFloat(m[1]);
+          const u = m[2] ? m[2].toLowerCase() : '';
+          if (UNITS[u]) val *= UNITS[u];
+          knowns[WORDS[w]] = val;
+        }
+      }
+      const gm = text.match(/(?:find|calculate|solve\s+for|what\s+is)\s+(?:the\s+)?([a-zA-Z_ ]+?)(?:\s+(?:when|if|given|$))/i);
+      const target = gm ? (WORDS[gm[1].trim().toLowerCase()] || gm[1].trim().split(/\s+/)[0]) : null;
+
+      if (!target || !Object.keys(knowns).length) {
+        out.style.color = '#fbbf24';
+        out.innerText = '⚠️ Try: "Find velocity when mass is 500 g and kinetic energy is 1 kJ" or "What is Physics?"';
+        return;
+      }
+
+      const custom = JSON.parse(localStorage.getItem('limra_master_kb') || '[]');
+      const kb = [...CORE_LAWS, ...custom];
+      const steps = [];
+      let progress = true;
+      while (progress && !(target in knowns)) {
+        progress = false;
+        for (const r of kb) {
+          if (r.inputs.every(v => v in knowns) && !(r.output in knowns)) {
+            const fn = new Function(...r.inputs, 'return (' + r.expression + ');');
+            knowns[r.output] = Number(fn(...r.inputs.map(v => knowns[v])).toFixed(6));
+            steps.push('• [' + r.name + ']: ' + r.output + ' = ' + knowns[r.output]);
+            progress = true;
+            if (r.output === target) break;
+          }
+        }
+      }
+
+      if (target in knowns) {
+        out.style.color = '#34d399';
+        out.innerText = '✅ ' + target + ' = ' + knowns[target] + '\n\nProof:\n' + steps.join('\n');
+      } else {
+        out.style.color = '#fbbf24';
+        out.innerText = '⚠️ Missing formula for "' + target + '".';
+      }
     }
-    const dot = a.at(0)*b.at(0) + a.at(1)*b.at(1) + a.at(2)*b.at(2);
-    const cx = a.at(1)*b.at(2) - a.at(2)*b.at(1);
-    const cy = a.at(2)*b.at(0) - a.at(0)*b.at(2);
-    const cz = a.at(0)*b.at(1) - a.at(1)*b.at(0);
-    const magA = Math.hypot(a.at(0), a.at(1), a.at(2));
-    const magB = Math.hypot(b.at(0), b.at(1), b.at(2));
-    const crossMag = Math.hypot(cx, cy, cz);
-    const angle = (Math.acos(Math.max(-1, Math.min(1, dot / (magA * magB)))) * 180 / Math.PI).toFixed(2);
 
-    out.textContent =
-      `[3D VECTOR & GEOMETRY PROOF]\n` +
-      `• Dot Product (A · B)   = ${dot}\n` +
-      `• Cross Product (A × B) = (${cx}, ${cy}, ${cz})\n` +
-      `• Angle Between Vectors = ${angle}°\n` +
-      `• Parallelogram Area    = ${crossMag.toFixed(4)} sq. units`;
-  }
-
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-
-  window.onload = runLimra;
-</script>
+    updateBar();
+    syncPublishedBrain();
+    setTimeout(autoCrawl, 1000);
+    setInterval(autoCrawl, 5000);
+  </script>
 </body>
 </html>
